@@ -36,7 +36,7 @@ namespace VideoRemote
     {
         public const string Name = "Video Remote";
         public const string Author = "Shin, Nirvash";
-        public const string Version = "1.8.0";
+        public const string Version = "1.8.1";
         public const string Description = "This allows you to use the video player with the menu.";
         public const string DownloadLink = "https://github.com/DjShinter/VideoRemote/releases";
     }
@@ -54,6 +54,7 @@ namespace VideoRemote
         internal static MelonPreferences_Entry<bool> videoHistory_En;
         private static MelonPreferences_Entry<bool> iconTint_En;
         private static MelonPreferences_Entry<string> language_Pref;
+        private static MelonPreferences_Entry<bool> vpCamAbovePlayerCam_Pref;
 
         // Pages and categories
         private static Page MainPage;
@@ -143,6 +144,7 @@ namespace VideoRemote
             videoHistory_En         = MelonPreferences.CreateEntry(ModCategory, "videoHistory_En",         false, "Record history of played URLs for all Video Players. Checks every time a video is Played");
             iconTint_En             = MelonPreferences.CreateEntry(ModCategory, "iconTint_En",             false, "Tint white icons with the menu accent color (matches your CVR menu theme)");
             language_Pref           = MelonPreferences.CreateEntry(ModCategory, "language",                Loc.AutoCode, "Menu language: auto follows the game's language, or a language code such as en, de or ja");
+            vpCamAbovePlayerCam_Pref = MelonPreferences.CreateEntry(ModCategory, "vpCamAbovePlayerCam",   true,  "Video Player Cam draws above the game's portable camera (false: behind it). Menus always stay on top");
 
             Loc.Load();
 
@@ -498,6 +500,14 @@ namespace VideoRemote
             vpCamYSlider.OnValueUpdated += val =>
             {
                 vpCamOffsetY = val;
+                ApplyVideoPlayerCam();
+            };
+            var vpCamAboveToggle = vpCamCat.AddToggle(T("Above Player Cam"),
+                T("On: the video window draws over the game's camera. Off: it goes behind the camera.<p>Menus always stay on top."),
+                vpCamAbovePlayerCam_Pref.Value);
+            vpCamAboveToggle.OnValueUpdated += v =>
+            {
+                vpCamAbovePlayerCam_Pref.Value = v;
                 ApplyVideoPlayerCam();
             };
 
@@ -1797,6 +1807,8 @@ namespace VideoRemote
             var fs = quad.AddComponent<FullscreenScreen>();
             fs.VideoPlayer = VideoPlayerSelected.videoPlayer;
             fs.FillView = false;
+            fs.Overlay = true;
+            fs.AbovePlayerCam = vpCamAbovePlayerCam_Pref.Value;
             fs.AbsoluteHeight = vpCamSize;
             fs.Distance = vpCamDistance;
             fs.OffsetX = vpCamOffsetX;
@@ -1812,6 +1824,7 @@ namespace VideoRemote
             fs.AbsoluteHeight = vpCamSize;
             fs.OffsetX = vpCamOffsetX;
             fs.OffsetY = vpCamOffsetY;
+            fs.SetAbovePlayerCam(vpCamAbovePlayerCam_Pref.Value);
         }
 
         private static void DestroyVideoPlayerCam()

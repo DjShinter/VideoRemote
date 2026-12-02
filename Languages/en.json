@@ -40,6 +40,8 @@
     "Horizontal position of the window": "Horizontal position of the window",
     "Move Up/Down": "Move Up/Down",
     "Vertical position of the window": "Vertical position of the window",
+    "Above Player Cam": "Above Player Cam",
+    "On: the video window draws over the game's camera. Off: it goes behind the camera.<p>Menus always stay on top.": "On: the video window draws over the game's camera. Off: it goes behind the camera.<p>Menus always stay on top.",
     "About": "About",
     "Contributors": "Contributors",
     "People who helped build this mod": "People who helped build this mod",
