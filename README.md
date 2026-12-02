@@ -35,7 +35,7 @@ This mod allows you to have Video Remote Controls in the Quick Menu.
 - Spawn a local copy of the video screen with size and pickup controls
 - Permission (lock level), Network Sync, Audio Mode and Max Resolution controls
 - Watching toggle and Play untrusted URL for the selected player
-- Fullscreen: show the video head-locked in your view (local only)
+- Fullscreen: show the video head-locked in your view, above the world, with the same above or behind camera option (local only)
 - Video Player Cam: a small movable head-locked video window that stays above the world, with an option to show it above or behind the game's camera (local only)
 - Audio-only (YouTube) toggle
 - Reload current video at the same timestamp

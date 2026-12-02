@@ -55,6 +55,7 @@ namespace VideoRemote
         private static MelonPreferences_Entry<bool> iconTint_En;
         private static MelonPreferences_Entry<string> language_Pref;
         private static MelonPreferences_Entry<bool> vpCamAbovePlayerCam_Pref;
+        private static MelonPreferences_Entry<bool> fullscreenAbovePlayerCam_Pref;
 
         // Pages and categories
         private static Page MainPage;
@@ -145,6 +146,7 @@ namespace VideoRemote
             iconTint_En             = MelonPreferences.CreateEntry(ModCategory, "iconTint_En",             false, "Tint white icons with the menu accent color (matches your CVR menu theme)");
             language_Pref           = MelonPreferences.CreateEntry(ModCategory, "language",                Loc.AutoCode, "Menu language: auto follows the game's language, or a language code such as en, de or ja");
             vpCamAbovePlayerCam_Pref = MelonPreferences.CreateEntry(ModCategory, "vpCamAbovePlayerCam",   true,  "Video Player Cam draws above the game's portable camera (false: behind it). Menus always stay on top");
+            fullscreenAbovePlayerCam_Pref = MelonPreferences.CreateEntry(ModCategory, "fullscreenAbovePlayerCam", true, "Fullscreen draws above the game's portable camera (false: behind it). Menus always stay on top");
 
             Loc.Load();
 
@@ -472,6 +474,15 @@ namespace VideoRemote
                     var fs = fullscreenObj.GetComponent<FullscreenScreen>();
                     if (fs != null) fs.SizeMultiplier = val;
                 }
+            };
+            var fsAboveToggle = fsCat.AddToggle(T("Above Player Cam"),
+                T("On: the video window draws over the game's camera. Off: it goes behind the camera.<p>Menus always stay on top."),
+                fullscreenAbovePlayerCam_Pref.Value);
+            fsAboveToggle.OnValueUpdated += v =>
+            {
+                fullscreenAbovePlayerCam_Pref.Value = v;
+                if (IsFullscreenActive())
+                    fullscreenObj.GetComponent<FullscreenScreen>()?.SetAbovePlayerCam(v);
             };
 
             // Video Player Cam - a movable head-locked window showing the video (a side-window version of Fullscreen)
@@ -1772,6 +1783,8 @@ namespace VideoRemote
             var fs = quad.AddComponent<FullscreenScreen>();
             fs.VideoPlayer = VideoPlayerSelected.videoPlayer;
             fs.SizeMultiplier = fullscreenSize;
+            fs.Overlay = true;
+            fs.AbovePlayerCam = fullscreenAbovePlayerCam_Pref.Value;
             fullscreenObj = quad;
         }
 
